@@ -4,75 +4,101 @@
 
 \## Finding
 
-Publicly accessible database backup
+Publicly accessible database backup containing confidential employee and shareholder information.
 
 
 
-\## Location
+\## Affected Resource
 
-/old/mediroza\_db\_backup\_2019.sql
+`https://medirozahospital.com/old/mediroza\_db\_backup\_2019.sql`
 
 
 
 \## Evidence
 
-\- Public directory listing
+\- Public directory listing exposed the backup filename.
 
-\- Database name: mediroza\_hr
+\- The SQL backup was downloadable without authentication.
 
-\- 30 staff records
+\- Database tables identified: `staff` and `shareholders`.
 
-\- 10 shareholder records
+\- 30 staff records identified.
 
-\- Salary and ownership information exposed
+\- 10 shareholder records identified.
+
+\- Staff table included salary information, national identification numbers and contact details.
+
+\- Shareholder table included ownership percentages, shares held and share classes.
+
+\- SHA-256 hash recorded as evidence of file integrity.
 
 
 
 \## Impact
 
-Confidential employee and shareholder information
+An unauthenticated external party could access confidential employee and shareholder information.
 
-was accessible without authentication.
+
+
+Potential consequences include identity theft, targeted fraud, privacy violations and exposure of commercially sensitive ownership information.
 
 
 
 \## Preliminary Severity
 
-High
+\*\*High\*\*
+
+
+
+Final severity should be determined using the organization's risk assessment framework.
+
+
+
+\## Root Cause
+
+A database backup was stored within a publicly accessible web directory without adequate access restrictions.
 
 
 
 \## Recommended Remediation
 
-\- Remove public access to database backups.
+1\. Immediately remove public access to the exposed backup.
 
-\- Store backups outside the web root.
+2\. Store database backups outside the web root.
 
-\- Disable directory listing.
+3\. Disable directory listing where it is not required.
 
-\- Review access logs and rotate exposed credentials if any.
+4\. Review web server access logs for possible unauthorized downloads.
+
+5\. Review the backup for exposed credentials or secrets and rotate affected credentials.
+
+6\. Review the server for other publicly accessible sensitive files.
+
+7\. Implement periodic checks for accidental data exposure.
 
 
 
 \## Additional Observations
 
+\- Backup filename: `mediroza\_db\_backup\_2019.sql`
 
+\- Date recorded in SQL comments: `2019-08-27`
 
-\- Backup filename: mediroza\_db\_backup\_2019.sql
+\- Web server Last Modified timestamp: `2026-09-04`
 
-\- Backup date in SQL comments: 2019-08-27
+\- CMS version identified in PDF metadata: `Mediroza CMS 1.4.2`
 
-\- Web server Last Modified date: 2026-09-04
-
-\- CMS identified: Mediroza CMS 1.4.2
-
-\- Database: mediroza\_hr
+\- Database name: `mediroza\_hr` (subject to verification against the SQL dump).
 
 
 
-The difference between the backup date and
+The difference between the SQL comment date and the server modification timestamp requires further investigation. The timestamps alone do not establish when the backup was originally created.
 
-the server modification date requires further
 
-verification.
+
+\## Conclusion
+
+The assessment confirmed unauthenticated access to a database backup containing 30 staff records and 10 shareholder records. This represents a significant confidentiality failure requiring immediate remediation and investigation.
+
+
 

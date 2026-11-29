@@ -1,0 +1,16 @@
+# Sensitive database backups
+*.sql
+
+# Password hashes and recovered credentials
+*hash*.txt
+*.hash
+
+# Sensitive report files
+*patient_report*.pdf
+
+report1_clean.txt
+report2_clean.txt
+report3_clean.txt
+report1_hash.txt
+report2_hash.txt
+report3_hash.txt

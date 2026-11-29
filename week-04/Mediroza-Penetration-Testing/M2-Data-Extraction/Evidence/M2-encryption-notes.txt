@@ -1,0 +1,21 @@
+# M2 - PDF ENCRYPTION ANALYSIS
+
+## Report 1
+
+- PDF filename: Designated PDF Report 1
+- Password protection: Confirmed
+- Empty password: Rejected
+- Hash extraction: Successful using pdf2john
+- Hash file size: 251 bytes
+- Password recovery: Successful
+- Recovery method: Offline password auditing using Hashcat
+- Password verification: Successfully opened the protected PDF
+- Recovered password: Not included for security reasons
+
+## Conclusion
+
+The PDF was protected by a password. Offline password auditing successfully recovered the password, demonstrating that the password protection was weak.
+
+## Security Recommendation
+
+Use strong, unique passwords for PDF documents and modern encryption standards. Avoid storing recovered passwords or password hashes in public repositories.

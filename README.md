@@ -15,7 +15,7 @@ This repository documents my hands-on learning, practical activities, technical 
 
 This repository contains weekly task documentation, practical exercises, screenshots, reports, and technical observations completed during the internship.
 
-The activities cover Linux setup, networking, footprinting, network scanning, and password security.
+The activities cover Linux setup, networking, footprinting, network scanning, password security, and web application penetration testing.
 
 ## 3. Tools and Technologies
 
@@ -40,8 +40,15 @@ The activities cover Linux setup, networking, footprinting, network scanning, an
 - Johnny
 - Strawberry Perl
 - pdf2john.pl
+- Hashcat
 - Networkwalks Hash Calculator
 - Networkwalks Password Cracker
+
+### Web Application Security
+- Burp Suite Community
+- curl
+- pdfinfo
+- ExifTool
 
 *Tools are listed based on the activities documented in this repository.*
 
@@ -92,6 +99,40 @@ The activities cover Linux setup, networking, footprinting, network scanning, an
 - Performed password recovery.
 - Verified the result by unlocking the provided PDF.
 
+### Week 04 – Mediroza General Hospital Penetration Testing
+
+**M1 – Initial Access and Reconnaissance**
+- Conducted website reconnaissance.
+- Performed WHOIS and DNS information gathering.
+- Identified web technologies and server information.
+- Inspected HTTP response headers.
+- Examined patient and staff login pages.
+- Inspected session-cookie attributes.
+- Assessed directory listing and unauthenticated portal access.
+
+**M2 – PDF Password and Encryption Assessment**
+- Inspected three designated PDF reports.
+- Extracted PDF password hashes using pdf2john.
+- Performed offline password auditing using Hashcat.
+- Verified recovered passwords by opening the PDFs.
+- Examined PDF encryption properties and metadata.
+- Identified RC4 encryption in one report.
+
+**M3 – Database Exposure Assessment**
+- Examined the designated publicly accessible directory.
+- Retrieved the designated SQL backup after permission was reported.
+- Calculated the backup's SHA-256 hash.
+- Identified database tables and their structures.
+- Counted staff and shareholder records.
+- Documented the exposure without including personal records in the report.
+
+**M4 – Final Penetration Testing Report**
+- Consolidated findings from M1, M2, and M3.
+- Documented security risks and severity ratings.
+- Added supporting screenshots and evidence.
+- Prepared remediation recommendations.
+- Compiled the final penetration testing report.
+
 ## 5. Repository Structure
 
 ```text
@@ -112,14 +153,21 @@ networkwalks-cybersecurity-lab/
 ├── Week-03/
 │   ├── PM1-JTR/
 │   │   ├── README.md
-│   │   ├── W3-PM1-PDF1-UNLOCKED.png
-│   │   └── W3-PM1-hash.txt
+│   │   └── W3-PM1-PDF1-UNLOCKED.png
 │   │
 │   ├── PM2-Networkwalks-Tools/
 │   │   ├── README.md
 │   │   └── W3-PM2-PDF1-UNLOCKED.png
 │   │
 │   └── README.md
+│
+├── Week-04/
+│   └── Mediroza-Penetration-Testing/
+│       ├── M1-Initial-Access/
+│       ├── M2-PDF-Security/
+│       ├── M3-Database-Exposure/
+│       ├── M4-Final-Report/
+│       └── README.md
 │
 └── README.md
 ```
@@ -130,16 +178,22 @@ networkwalks-cybersecurity-lab/
 - Practised basic reconnaissance techniques.
 - Explored network scanning and information gathering.
 - Learned PDF password hash extraction.
-- Gained hands-on experience with John the Ripper and Johnny.
+- Gained hands-on experience with John the Ripper, Johnny, and Hashcat.
 - Practised password recovery using Networkwalks tools.
-- Improved technical documentation and reporting skills.
+- Analysed HTTP requests, responses, and session-cookie attributes.
+- Explored web application security assessment.
+- Examined PDF encryption and metadata.
+- Investigated publicly exposed database backup risks.
+- Improved technical documentation and security reporting skills.
 
 ## 7. Evidence and Documentation
 
-Screenshots, practical reports, hash files, and supporting documentation are organised by week and task.
+Screenshots, practical reports, and supporting documentation are organised by week and task.
 
 Each weekly folder contains relevant documentation and evidence of the activities performed.
 
+Sensitive information, recovered passwords, password hashes, raw database backups, and unredacted personal records are excluded from the public repository.
+
 ## 8. Disclaimer
 
-All practical activities are performed for educational purposes in authorised lab environments and within the scope of the internship.
+All practical activities were performed for educational purposes in authorised lab environments and within the scope of the internship. The Week 04 assessment was conducted under the stated project authorisation. Testing was limited to the approved scope.
