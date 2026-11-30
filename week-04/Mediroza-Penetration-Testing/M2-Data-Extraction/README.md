@@ -1,8 +1,8 @@
-\# M2 - PDF Encryption and Password Security Assessment
+# M2 - PDF Encryption and Password Security Assessment
 
 
 
-\## Objective
+## Objective
 
 
 
@@ -14,7 +14,7 @@ The assessment focused on identifying the PDF encryption configuration, extracti
 
 
 
-\## Target
+## Target
 
 
 
@@ -22,31 +22,31 @@ https://medirozahospital.com
 
 
 
-\## Project Details
+## Project Details
 
 
 
-\- \*\*Client:\*\* Mediroza General Hospital
+- **Client:** Mediroza General Hospital
 
-\- \*\*Project:\*\* Networkwalks Penetration Testing
+- **Project:** Networkwalks Penetration Testing
 
-\- \*\*Batch:\*\* B083
+- **Batch:** B084
 
-\- \*\*Milestone:\*\* M2 - PDF Encryption Assessment
+- **Milestone:** M2 - PDF Encryption Assessment
 
-\- \*\*Testing Type:\*\* Black-box Web Application Penetration Testing
-
-
-
-\## 1. Assessment Environment
+- **Testing Type:** Black-box Web Application Penetration Testing
 
 
 
-\*\*Operating System:\*\* Kali Linux
+## 1. Assessment Environment
 
 
 
-\*\*Tools Used:\*\*
+**Operating System:** Kali Linux
+
+
+
+**Tools Used:**
 
 
 
@@ -66,7 +66,7 @@ https://medirozahospital.com
 
 
 
-\*\*Wordlist Used:\*\*
+**Wordlist Used:**
 
 
 
@@ -74,7 +74,7 @@ https://medirozahospital.com
 
 
 
-\## 2. PDF Files Assessed
+## 2. PDF Files Assessed
 
 
 
@@ -98,11 +98,11 @@ All three files were successfully downloaded and stored in the local Kali Linux 
 
 
 
-\## 3. Initial PDF Encryption Inspection
+## 3. Initial PDF Encryption Inspection
 
 
 
-\*\*Tool:\*\* pdfinfo
+**Tool:** pdfinfo
 
 
 
@@ -154,15 +154,15 @@ The same password-protection behavior was observed when inspecting the other two
 
 
 
-\*\*Finding:\*\* All three PDF reports were password-protected.
+**Finding:** All three PDF reports were password-protected.
 
 
 
-\## 4. Password Hash Extraction
+## 4. Password Hash Extraction
 
 
 
-\*\*Tool:\*\* pdf2john
+**Tool:** pdf2john
 
 
 
@@ -214,23 +214,23 @@ Equivalent processing was performed for Reports 2 and 3.
 
 
 
-\*\*Observation:\*\* Password hashes were successfully extracted from all three PDF files.
+**Observation:** Password hashes were successfully extracted from all three PDF files.
 
 
 
-\## 5. Offline Password Recovery
+## 5. Offline Password Recovery
 
 
 
-\*\*Tool:\*\* Hashcat
+**Tool:** Hashcat
 
 
 
-\*\*Hash mode:\*\* 10500 - PDF 1.4 to 1.6 (Acrobat 5-8)
+**Hash mode:** 10500 - PDF 1.4 to 1.6 (Acrobat 5-8)
 
 
 
-\*\*Wordlist:\*\* RockYou
+**Wordlist:** RockYou
 
 
 
@@ -254,7 +254,7 @@ The same procedure was performed for Reports 2 and 3.
 
 
 
-\### Results
+### Results
 
 
 
@@ -270,7 +270,7 @@ The same procedure was performed for Reports 2 and 3.
 
 
 
-\*\*Overall result: 3 out of 3 PDF passwords were recovered.\*\*
+**Overall result: 3 out of 3 PDF passwords were recovered.**
 
 
 
@@ -282,15 +282,15 @@ The recovered passwords are intentionally excluded from this documentation.
 
 
 
-\*\*Finding:\*\* All three PDF passwords were vulnerable to offline dictionary-based password recovery.
+**Finding:** All three PDF passwords were vulnerable to offline dictionary-based password recovery.
 
 
 
-\## 6. PDF Encryption Analysis
+## 6. PDF Encryption Analysis
 
 
 
-\*\*Tools:\*\* pdfinfo and ExifTool
+**Tools:** pdfinfo and ExifTool
 
 
 
@@ -320,7 +320,7 @@ The reports were also inspected using ExifTool after password recovery.
 
 
 
-\*\*Important observation:\*\* A 128-bit key length does not automatically make an encryption configuration secure. RC4 is an obsolete encryption algorithm and should not be relied upon for protecting sensitive documents.
+**Important observation:** A 128-bit key length does not automatically make an encryption configuration secure. RC4 is an obsolete encryption algorithm and should not be relied upon for protecting sensitive documents.
 
 
 
@@ -328,7 +328,7 @@ The available evidence does not independently establish that all three PDFs used
 
 
 
-\## 7. PDF Metadata Inspection
+## 7. PDF Metadata Inspection
 
 
 
@@ -352,23 +352,23 @@ The metadata inspection identified:
 
 
 
-\- PDF version
+- PDF version
 
-\- Encryption configuration
+- Encryption configuration
 
-\- Document title
+- Document title
 
-\- Document author
+- Document author
 
-\- Document subject
+- Document subject
 
-\- PDF producer
+- PDF producer
 
-\- Document creator
+- Document creator
 
-\- Keywords
+- Keywords
 
-\- Page count
+- Page count
 
 
 
@@ -402,15 +402,15 @@ Patient-identifying information and recovered passwords are excluded from this R
 
 
 
-\## 8. Security Findings
+## 8. Security Findings
 
 
 
-\### Finding 1: Weak PDF Passwords
+### Finding 1: Weak PDF Passwords
 
 
 
-\*\*Severity:\*\* High
+**Severity:** High
 
 
 
@@ -422,7 +422,7 @@ The recovered passwords were present in a commonly available password dictionary
 
 
 
-\*\*Impact:\*\*
+**Impact:**
 
 
 
@@ -430,11 +430,11 @@ An attacker who obtains a copy of a protected PDF could potentially recover its 
 
 
 
-\### Finding 2: Outdated Encryption Algorithm
+### Finding 2: Outdated Encryption Algorithm
 
 
 
-\*\*Severity:\*\* High
+**Severity:** High
 
 
 
@@ -446,7 +446,7 @@ RC4 is considered obsolete and unsuitable for protecting sensitive information.
 
 
 
-\*\*Impact:\*\*
+**Impact:**
 
 
 
@@ -454,11 +454,11 @@ Sensitive document confidentiality may be weakened by the use of outdated crypto
 
 
 
-\### Finding 3: Metadata Information Disclosure
+### Finding 3: Metadata Information Disclosure
 
 
 
-\*\*Severity:\*\* Informational
+**Severity:** Informational
 
 
 
@@ -470,7 +470,7 @@ Report 3 also contained a comment referencing a database backup location.
 
 
 
-\*\*Impact:\*\*
+**Impact:**
 
 
 
@@ -478,33 +478,33 @@ Metadata may disclose internal implementation details and infrastructure-related
 
 
 
-\## 9. Recommendations
+## 9. Recommendations
 
 
 
-1\. Replace weak and predictable PDF passwords with long, randomly generated passwords.
+1. Replace weak and predictable PDF passwords with long, randomly generated passwords.
 
-2\. Avoid passwords that appear in common password dictionaries.
+2. Avoid passwords that appear in common password dictionaries.
 
-3\. Use modern encryption configurations supported by the document-processing environment, such as AES-256.
+3. Use modern encryption configurations supported by the document-processing environment, such as AES-256.
 
-4\. Avoid relying on obsolete algorithms such as RC4.
+4. Avoid relying on obsolete algorithms such as RC4.
 
-5\. Restrict access to sensitive reports through server-side authentication and authorization.
+5. Restrict access to sensitive reports through server-side authentication and authorization.
 
-6\. Avoid exposing sensitive documents through predictable or publicly accessible URLs.
+6. Avoid exposing sensitive documents through predictable or publicly accessible URLs.
 
-7\. Remove unnecessary internal comments and sensitive information from PDF metadata.
+7. Remove unnecessary internal comments and sensitive information from PDF metadata.
 
-8\. Review existing patient documents and regenerate reports using secure encryption settings.
+8. Review existing patient documents and regenerate reports using secure encryption settings.
 
-9\. Protect recovered passwords and encryption keys from unauthorized access.
+9. Protect recovered passwords and encryption keys from unauthorized access.
 
-10\. Periodically review document-generation and encryption configurations.
+10. Periodically review document-generation and encryption configurations.
 
 
 
-\## 10. Evidence
+#10. Evidence
 
 
 
@@ -512,21 +512,21 @@ The following evidence was collected:
 
 
 
-\- PDF password-protection inspection.
+- PDF password-protection inspection.
 
-\- Empty-password rejection.
+- Empty-password rejection.
 
-\- PDF hash extraction results.
+- PDF hash extraction results.
 
-\- Hashcat recovery results for all three reports.
+- Hashcat recovery results for all three reports.
 
-\- Successful PDF opening verification.
+- Successful PDF opening verification.
 
-\- PDF encryption inspection.
+- PDF encryption inspection.
 
-\- ExifTool metadata inspection.
+- ExifTool metadata inspection.
 
-\- Screenshots showing successful verification of all three reports.
+- Screenshots showing successful verification of all three reports.
 
 
 
@@ -534,25 +534,25 @@ Recovered passwords, complete password hashes and patient-identifying informatio
 
 
 
-\## 11. Testing Limitations
+## 11. Testing Limitations
 
 
 
-\- Password recovery was performed offline against locally stored PDF files.
+- Password recovery was performed offline against locally stored PDF files.
 
-\- The RockYou dictionary was used for password recovery.
+- The RockYou dictionary was used for password recovery.
 
-\- No online password-guessing attempts were performed as part of this PDF assessment.
+- No online password-guessing attempts were performed as part of this PDF assessment.
 
-\- The assessment does not establish whether the original PDFs were accessed by unauthorized third parties.
+- The assessment does not establish whether the original PDFs were accessed by unauthorized third parties.
 
-\- RC4 was explicitly identified in Report 3. The encryption algorithm for the other reports should not be assumed to be identical without separate verification.
+- RC4 was explicitly identified in Report 3. The encryption algorithm for the other reports should not be assumed to be identical without separate verification.
 
-\- The assessment was limited to the three designated PDF reports.
+- The assessment was limited to the three designated PDF reports.
 
 
 
-\## 12. Conclusion
+## 12. Conclusion
 
 
 
@@ -572,7 +572,7 @@ Stronger password policies, modern encryption, secure document storage and appro
 
 
 
-\## 13. Final Status
+## 13. Final Status
 
 
 
@@ -602,17 +602,17 @@ Stronger password policies, modern encryption, secure document storage and appro
 
 
 
-\*\*M2 Status: Completed\*\*
+**M2 Status: Completed**
 
 
 
-\---
+---
 
 
 
-\*\*Project:\*\* Networkwalks Penetration Testing  
+**Project:** Networkwalks Penetration Testing  
 
-\*\*Batch:\*\* B083  
+**Batch:** B084
 
 \*\*Target:\*\* Mediroza General Hospital
 
