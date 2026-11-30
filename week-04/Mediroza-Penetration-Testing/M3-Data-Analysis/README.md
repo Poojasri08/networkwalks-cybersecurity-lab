@@ -14,7 +14,7 @@ https://medirozahospital.com
 
 - **Client:** Mediroza General Hospital
 - **Project:** Networkwalks Penetration Testing
-- **Batch:** B083
+- **Batch:** B084
 - **Milestone:** M3 - Database Exposure
 - **Testing Type:** Black-box Web Application Penetration Testing
 
@@ -339,8 +339,10 @@ The organisation should remove the publicly accessible backup, review access log
 ---
 
 **Project:** Networkwalks Penetration Testing  
-**Batch:** B083  
-**Target:** Mediroza General Hospital# M3 - Database Exposure Assessment
+**Batch:** B084  
+**Target:** Mediroza General Hospital
+
+# M3 - Database Exposure Assessment
 
 ## Objective
 
@@ -356,7 +358,7 @@ https://medirozahospital.com
 
 - **Client:** Mediroza General Hospital
 - **Project:** Networkwalks Penetration Testing
-- **Batch:** B083
+- **Batch:** B084
 - **Milestone:** M3 - Database Exposure
 - **Testing Type:** Black-box Web Application Penetration Testing
 
@@ -681,5 +683,5 @@ The organisation should remove the publicly accessible backup, review access log
 ---
 
 **Project:** Networkwalks Penetration Testing  
-**Batch:** B083  
+**Batch:** B084  
 **Target:** Mediroza General Hospital
